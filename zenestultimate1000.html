@@ -1,0 +1,2497 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZENEST - Plataforma de Productividad Estudiantil</title>
+  <style>
+        /* Colores inspirados en Blackboard Learn */
+        :root {
+            --bb-primary: #2d3748;        
+            --bb-secondary: #4a5568;      
+            --bb-accent: #3182ce;         
+            --bb-light: #f7fafc;         
+            --bb-white: #ffffff;         
+            --bb-text: #1a202c;          
+            --bb-text-light: #718096;    
+            --bb-border: #e2e8f0;        
+            --bb-success: #38a169;       
+            --bb-warning: #d69e2e;       
+            --bb-error: #e53e3e;         
+            --bb-info: #3182ce;          
+            
+            --color-light: #edf2f7;      
+            --color-dark: #2d3748;       
+            
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--bb-light) 0%, var(--color-light) 100%);
+            min-height: 100%;
+            color: var(--bb-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bb-white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--bb-primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--bb-accent), var(--bb-primary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--bb-text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: var(--bb-light);
+            color: var(--bb-accent);
+        }
+
+        .nav-link.active {
+            background: var(--bb-accent);
+            color: white;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bb-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 30px 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+            background: var(--bb-white);
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+            color: var(--bb-primary);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--bb-text-light);
+            margin: 0 0 30px 0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background: var(--bb-accent);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: var(--bb-primary);
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-card {
+            background: var(--bb-white);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--bb-primary);
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .card-icon.schedule {
+            background: var(--bb-info);
+            color: white;
+        }
+
+        .card-icon.tasks {
+            background: var(--bb-warning);
+            color: white;
+        }
+
+        .card-icon.progress {
+            background: var(--bb-success);
+            color: white;
+        }
+
+        /* Schedule Items */
+        .schedule-item {
+            background: var(--bb-light);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--bb-info);
+            transition: all 0.2s ease;
+        }
+
+        .schedule-item:hover {
+            background: var(--bb-white);
+            box-shadow: var(--shadow);
+        }
+
+        .schedule-item.exam {
+            border-left-color: var(--bb-error);
+        }
+
+        .schedule-item.assignment {
+            border-left-color: var(--bb-warning);
+        }
+
+        .schedule-item.practice {
+            border-left-color: var(--bb-success);
+        }
+
+        .item-time {
+            font-size: 0.9rem;
+            color: var(--bb-text-light);
+            margin-bottom: 5px;
+        }
+
+        .item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .item-course {
+            display: inline-block;
+            background: var(--bb-primary);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Task Items */
+        .task-item {
+            background: var(--bb-light);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .task-item:hover {
+            background: var(--bb-white);
+            box-shadow: var(--shadow);
+        }
+
+        .task-item.completed {
+            opacity: 0.6;
+        }
+
+        .task-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--bb-border);
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .task-checkbox.checked {
+            background: var(--bb-success);
+            border-color: var(--bb-success);
+            color: white;
+        }
+
+        .task-content {
+            flex: 1;
+        }
+
+        .task-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .task-meta {
+            font-size: 0.9rem;
+            color: var(--bb-text-light);
+        }
+
+        /* Progress Cards */
+        .progress-card {
+            background: var(--bb-light);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .course-name {
+            font-weight: 600;
+            color: var(--bb-primary);
+            font-size: 0.95rem;
+        }
+
+        .course-grade {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--bb-accent);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--bb-border);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--bb-success);
+            transition: width 0.3s ease;
+        }
+
+        /* Plans Section */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .plan-card {
+            background: var(--bb-white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--bb-border);
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .plan-card.premium {
+            border-color: var(--bb-accent);
+        }
+
+        .plan-card.premium::before {
+            content: 'RECOMENDADO';
+            position: absolute;
+            top: -12px;
+            left: 30px;
+            background: var(--bb-accent);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .plan-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--bb-primary);
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--bb-accent);
+            margin-bottom: 20px;
+        }
+
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+        }
+
+        .plan-features li {
+            padding: 8px 0;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--bb-success);
+            font-weight: 600;
+        }
+
+        .plan-features li.disabled {
+            color: var(--bb-text-light);
+            text-decoration: line-through;
+        }
+
+        .plan-features li.disabled::before {
+            content: '✗';
+            color: var(--bb-error);
+        }
+
+        .select-plan-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--bb-accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .select-plan-btn:hover {
+            background: var(--bb-primary);
+        }
+
+        /* Notifications */
+        .notification-item {
+            background: var(--bb-white);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .notification-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .notification-icon.motivational {
+            background: var(--bb-success);
+            color: white;
+        }
+
+        .notification-icon.reminder {
+            background: var(--bb-warning);
+            color: white;
+        }
+
+        .notification-icon.achievement {
+            background: var(--bb-accent);
+            color: white;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .notification-text {
+            color: var(--bb-text-light);
+            margin-bottom: 5px;
+        }
+
+        .notification-time {
+            font-size: 0.9rem;
+            color: var(--bb-text-light);
+        }
+
+        /* Widgets */
+        .widgets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .widget-preview {
+            background: var(--bb-primary);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .widget-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .widget-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .widget-stat {
+            text-align: center;
+        }
+
+        .widget-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .widget-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--bb-border);
+            background: var(--bb-white);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn.active {
+            background: var(--bb-primary);
+            color: white;
+            border-color: var(--bb-primary);
+        }
+
+        .filter-btn:hover {
+            background: var(--bb-light);
+        }
+
+        .filter-btn.active:hover {
+            background: var(--bb-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .plan-price {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .dashboard-card {
+                padding: 20px;
+            }
+        }
+
+        /* Loading States */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--bb-border);
+            border-top: 4px solid var(--bb-accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Evaluation Styles */
+        .evaluation-card {
+            background: var(--bb-white);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--bb-accent);
+        }
+
+        .evaluation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .evaluation-info h3 {
+            margin: 0 0 5px 0;
+            color: var(--bb-primary);
+            font-size: 1.2rem;
+        }
+
+        .evaluation-course {
+            color: var(--bb-text-light);
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .evaluation-date {
+            color: var(--bb-text-light);
+            font-size: 0.9rem;
+        }
+
+        .evaluation-grade {
+            text-align: right;
+        }
+
+        .grade-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--bb-accent);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .grade-letter {
+            background: var(--bb-success);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .grade-letter.b {
+            background: var(--bb-info);
+        }
+
+        .grade-letter.c {
+            background: var(--bb-warning);
+        }
+
+        .grade-letter.d {
+            background: var(--bb-error);
+        }
+
+        .evaluation-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .detail-section h4 {
+            margin: 0 0 10px 0;
+            color: var(--bb-primary);
+            font-size: 1rem;
+        }
+
+        .criteria-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .criteria-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--bb-border);
+        }
+
+        .criteria-item:last-child {
+            border-bottom: none;
+        }
+
+        .criteria-score {
+            font-weight: 600;
+            color: var(--bb-accent);
+        }
+
+        .professor-comment {
+            background: var(--bb-light);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid var(--bb-success);
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .professor-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--bb-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .professor-name {
+            font-weight: 600;
+            color: var(--bb-primary);
+        }
+
+        .comment-text {
+            color: var(--bb-text);
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .login-section {
+            background: var(--bb-white);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--bb-accent);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .login-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--bb-primary);
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            color: var(--bb-text-light);
+            font-size: 1rem;
+        }
+
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--bb-primary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--bb-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--bb-accent);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--bb-accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background: var(--bb-primary);
+        }
+
+        .blackboard-link {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: var(--bb-light);
+            border-radius: 8px;
+        }
+
+        .blackboard-link a {
+            color: var(--bb-accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .blackboard-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Focus states for accessibility */
+        .nav-link:focus,
+        .cta-button:focus,
+        .filter-btn:focus,
+        .task-checkbox:focus,
+        .select-plan-btn:focus,
+        .form-input:focus,
+        .login-btn:focus {
+            outline: 2px solid var(--bb-accent);
+            outline-offset: 2px;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <header class="header">
+   <div class="container">
+    <div class="header-content"><a href="#" class="logo" onclick="showPage('dashboard')">
+      <div class="logo-icon">
+       <svg width="32" height="32" viewbox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><!-- Cerebro base --> <path d="M16 4C12.5 4 9.5 6.5 9 10C8.5 10.2 8 10.5 7.5 11C6.5 12 6 13.5 6 15C6 16.5 6.5 18 7.5 19C8 19.5 8.5 19.8 9 20C9.5 23.5 12.5 26 16 26C19.5 26 22.5 23.5 23 20C23.5 19.8 24 19.5 24.5 19C25.5 18 26 16.5 26 15C26 13.5 25.5 12 24.5 11C24 10.5 23.5 10.2 23 10C22.5 6.5 19.5 4 16 4Z" fill="white" fill-opacity="0.3" /> <!-- Líneas del cerebro --> <path d="M12 12C13 11 14 11 15 12" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" /> <path d="M17 12C18 11 19 11 20 12" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" /> <path d="M11 16C12.5 15 13.5 15 15 16" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" /> <path d="M17 16C18.5 15 19.5 15 21 16" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" /> <path d="M13 20C14 19 15 19 16 20C17 19 18 19 19 20" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" /> <!-- Z integrada --> <path d="M12 8L20 8L12 22L20 22" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /> <path d="M12 22L20 8" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none" />
+       </svg>
+      </div> ZENEST </a>
+     <nav class="nav"><a href="#" class="nav-link active" onclick="showPage('dashboard')">Dashboard</a> <a href="#" class="nav-link" onclick="showPage('tasks')">Tareas</a> <a href="#" class="nav-link" onclick="showPage('progress')">Progreso</a> <a href="#" class="nav-link" onclick="showPage('evaluations')">Evaluaciones</a> <a href="#" class="nav-link" onclick="showPage('notifications')">Notificaciones</a> <a href="#" class="nav-link" onclick="showPage('plans')">Planes</a>
+     </nav>
+     <div class="user-menu">
+      <div class="avatar" onclick="showPage('profile')">
+       CG
+      </div>
+     </div>
+    </div>
+   </div>
+  </header>
+  <main class="main-content">
+   <div class="container"><!-- Dashboard Page -->
+    <div id="dashboard" class="page active">
+     <div class="hero">
+      <h1>¡Bienvenido de vuelta, Gabriel!</h1>
+      <p>Tu plataforma de productividad estudiantil integrada con Blackboard Learn</p><a href="#" class="cta-button" onclick="showPage('tasks')">Ver Tareas de Hoy</a>
+     </div>
+     <div class="dashboard-grid">
+      <div class="dashboard-card">
+       <div class="card-header">
+        <h3 class="card-title">Horario de Hoy</h3>
+        <div class="card-icon schedule">
+         📅
+        </div>
+       </div>
+       <div id="schedule-content"><!-- Contenido dinámico -->
+       </div>
+      </div>
+      <div class="dashboard-card">
+       <div class="card-header">
+        <h3 class="card-title">Tareas Pendientes</h3>
+        <div class="card-icon tasks">
+         📝
+        </div>
+       </div>
+       <div id="tasks-preview"><!-- Contenido dinámico -->
+       </div>
+      </div>
+      <div class="dashboard-card">
+       <div class="card-header">
+        <h3 class="card-title">Progreso Académico</h3>
+        <div class="card-icon progress">
+         📊
+        </div>
+       </div>
+       <div id="progress-preview"><!-- Contenido dinámico -->
+       </div>
+      </div>
+     </div>
+    </div><!-- Tasks Page -->
+    <div id="tasks" class="page">
+     <h2 style="margin-bottom: 20px; color: var(--bb-primary);">Gestión de Tareas</h2>
+     <div class="filters"><button class="filter-btn active" data-filter="all">Todas</button> <button class="filter-btn" data-filter="high">Alta Prioridad</button> <button class="filter-btn" data-filter="assignments">Tareas</button> <button class="filter-btn" data-filter="exams">Exámenes</button> <button class="filter-btn" data-filter="practice">Prácticas</button>
+     </div>
+     <div style="background: var(--bb-white); padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: var(--shadow);"><strong>Códigos de colores:</strong><br>
+       🔴 Exámenes • 🟡 Tareas • 🟢 Prácticas de campo • 🔵 Clases
+     </div>
+     <div id="tasks-content"><!-- Contenido dinámico -->
+     </div>
+    </div><!-- Progress Page -->
+    <div id="progress" class="page">
+     <h2 style="margin-bottom: 20px; color: var(--bb-primary);">Progreso Académico</h2>
+     <div id="progress-content"><!-- Contenido dinámico -->
+     </div>
+    </div><!-- Evaluations Page -->
+    <div id="evaluations" class="page">
+     <h2 style="margin-bottom: 20px; color: var(--bb-primary);">Evaluaciones y Calificaciones</h2>
+     <p style="color: var(--bb-text-light); margin-bottom: 30px;">Revisa todas tus evaluaciones con notas detalladas y comentarios de tus profesores</p>
+     <div class="filters"><button class="filter-btn active" data-filter="all-courses">Todos los Cursos</button> <button class="filter-btn" data-filter="desarrollo">Desarrollo de Productos</button> <button class="filter-btn" data-filter="costos">Costos y Presupuesto</button> <button class="filter-btn" data-filter="contabilidad">Contabilidad</button> <button class="filter-btn" data-filter="precios">Gestión de Precios</button>
+     </div>
+     <div id="evaluations-content"><!-- Contenido dinámico -->
+     </div>
+    </div><!-- Notifications Page -->
+    <div id="notifications" class="page">
+     <h2 style="margin-bottom: 20px; color: var(--bb-primary);">Notificaciones</h2>
+     <div id="notifications-content"><!-- Contenido dinámico -->
+     </div>
+    </div><!-- Profile Page -->
+    <div id="profile" class="page">
+     <h2 style="margin-bottom: 20px; color: var(--bb-primary);">Mi Perfil</h2>
+     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;"><!-- Información Académica -->
+      <div style="background: var(--bb-white); border-radius: 12px; padding: 25px; box-shadow: var(--shadow);">
+       <h3 style="margin: 0 0 20px 0; color: var(--bb-primary); border-bottom: 2px solid var(--bb-accent); padding-bottom: 10px;">🎓 Información Académica</h3>
+       <div style="display: grid; gap: 15px;">
+        <div><strong style="color: var(--bb-secondary);">Carrera:</strong><br><span style="color: var(--bb-text);">Adm. y Marketing</span>
+        </div>
+        <div><strong style="color: var(--bb-secondary);">Código:</strong><br><span style="color: var(--bb-text);">N00263866</span>
+        </div>
+        <div><strong style="color: var(--bb-secondary);">Campus:</strong><br><span style="color: var(--bb-text);">Lima San Juan de Lurigancho</span>
+        </div>
+        <div><strong style="color: var(--bb-secondary);">Ciclo de Ingreso:</strong><br><span style="color: var(--bb-text);">220435</span>
+        </div>
+        <div><strong style="color: var(--bb-secondary);">Correo UPN:</strong><br><span style="color: var(--bb-accent);">N00263866@upn.pe</span>
+        </div>
+       </div>
+      </div><!-- Información Personal -->
+      <div style="background: var(--bb-white); border-radius: 12px; padding: 25px; box-shadow: var(--shadow);">
+       <h3 style="margin: 0 0 20px 0; color: var(--bb-primary); border-bottom: 2px solid var(--bb-accent); padding-bottom: 10px;">👤 Información Personal</h3>
+       <div style="display: grid; gap: 15px;">
+        <div><strong style="color: var(--bb-secondary);">Nombre completo:</strong><br><span style="color: var(--bb-text);">Christopher Gabriel Montes Lopez</span>
+        </div>
+        <div><strong style="color: var(--bb-secondary);">Fecha de nacimiento:</strong><br><span style="color: var(--bb-text);">07/07/2002</span>
+        </div>
+        <div><strong style="color: var(--bb-secondary);">Documento de identidad (DNI/CE):</strong><br><span style="color: var(--bb-text);">76282580</span>
+        </div>
+       </div>
+      </div>
+     </div><!-- Tratamiento de datos personales -->
+     <div style="background: var(--bb-light); border-radius: 12px; padding: 25px; margin-top: 30px; border-left: 4px solid var(--bb-info);">
+      <h4 style="margin: 0 0 15px 0; color: var(--bb-primary);">📋 Tratamiento de datos personales</h4>
+      <div style="margin-bottom: 20px; padding: 15px; background: var(--bb-white); border-radius: 8px;">
+       <p style="margin: 0 0 10px 0; font-size: 0.95rem; line-height: 1.5;">Declaro haber leído la <a href="#" style="color: var(--bb-accent); text-decoration: none;">Política de privacidad de UPN</a> que se describe en el siguiente enlace y estar de acuerdo. En caso de no aceptar no podré actualizar mis datos.</p><label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"> <input type="checkbox" checked style="transform: scale(1.2);"> <span style="font-weight: 600; color: var(--bb-success);">Autorizo</span> </label>
+      </div>
+      <div style="margin-bottom: 20px; padding: 15px; background: var(--bb-white); border-radius: 8px;">
+       <p style="margin: 0 0 10px 0; font-size: 0.95rem; line-height: 1.5;">Al seleccionar Autorizo, estoy aceptando que mis datos personales sean registrados en el banco de datos Alumni una vez que obtenga la condición de egresado y sean tratados bajo las condiciones descritas en el <a href="#" style="color: var(--bb-accent); text-decoration: none;">siguiente enlace</a>. En caso de marcar No autorizo, UPN no podrá guardar ni tratar mis datos como Alumni.</p><label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"> <input type="checkbox" checked style="transform: scale(1.2);"> <span style="font-weight: 600; color: var(--bb-success);">Autorizo</span> </label>
+      </div>
+      <div style="padding: 15px; background: var(--bb-white); border-radius: 8px;">
+       <p style="margin: 0 0 10px 0; font-size: 0.95rem; line-height: 1.5;">Al seleccionar Autorizo, estoy aceptando el tratamiento de mis datos personales para finalidades comerciales adicionales que se describen en el <a href="#" style="color: var(--bb-accent); text-decoration: none;">siguiente enlace</a>. En caso de marcar No autorizo, UPN ni las Empresas del Grupo podrán dar tratamiento a mis datos personales para finalidades comerciales adicionales.</p><label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"> <input type="checkbox" checked style="transform: scale(1.2);"> <span style="font-weight: 600; color: var(--bb-success);">Autorizo</span> </label>
+      </div>
+     </div>
+     <div style="text-align: center; margin-top: 30px;"><button style="background: var(--bb-accent); color: white; padding: 15px 30px; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer;" onclick="showPage('dashboard')"> Volver al Dashboard </button>
+     </div>
+    </div><!-- Plans Page -->
+    <div id="plans" class="page">
+     <div class="login-section">
+      <div class="login-header">
+       <h3 class="login-title">🔗 Conectar con Blackboard Learn</h3>
+       <p class="login-subtitle">Sincroniza tu cuenta para acceder a todas las funcionalidades</p>
+      </div>
+      <form class="login-form" onsubmit="handleLogin(event)">
+       <div class="form-group"><label for="username" class="form-label">Usuario Institucional</label> <input type="text" id="username" class="form-input" placeholder="N00263866@upn.pe" required>
+       </div>
+       <div class="form-group"><label for="password" class="form-label">Contraseña</label> <input type="password" id="password" class="form-input" placeholder="Tu contraseña de Blackboard" required>
+       </div><button type="submit" class="login-btn"> 🔐 Conectar con Blackboard Learn </button>
+      </form>
+      <div class="blackboard-link">
+       <p>¿No tienes acceso a Blackboard Learn?</p><a href="https://blackboard.com" target="_blank" rel="noopener noreferrer"> Visitar Blackboard Learn → </a>
+      </div>
+     </div>
+     <h2 style="margin-bottom: 20px; color: var(--bb-primary);">Planes y Precios</h2>
+     <p style="color: var(--bb-text-light); margin-bottom: 30px; font-size: 1.1rem;">Elige el plan que mejor se adapte a tus necesidades académicas</p>
+     <div class="plans-grid">
+      <div class="plan-card">
+       <div class="plan-title">
+        Básico
+       </div>
+       <div class="plan-price">
+        Gratis
+       </div>
+       <ul class="plan-features">
+        <li>Sincronización con Blackboard</li>
+        <li>Calendario académico</li>
+        <li>Notificaciones de tareas</li>
+        <li>Progreso de cursos</li>
+        <li class="disabled">Organización personal</li>
+        <li class="disabled">Widgets personalizados</li>
+        <li class="disabled">Mensajes motivacionales</li>
+       </ul><button class="select-plan-btn" style="background: var(--bb-text-light);"> Plan Actual </button>
+      </div>
+      <div class="plan-card premium">
+       <div class="plan-title">
+        Premium
+       </div>
+       <div class="plan-price">
+        S/. 9.90<span style="font-size: 1rem; font-weight: 400;">/mes</span>
+       </div>
+       <ul class="plan-features">
+        <li>Todo lo del plan básico</li>
+        <li>Organización de vida personal</li>
+        <li>Tareas y eventos personales</li>
+        <li>Widgets para escritorio</li>
+        <li>Mensajes motivacionales</li>
+        <li>Sincronización completa</li>
+        <li>Soporte prioritario</li>
+       </ul><button class="select-plan-btn" onclick="showPaymentPage()"> Actualizar a Premium </button>
+      </div>
+     </div>
+     <div style="background: var(--bb-white); padding: 25px; border-radius: 12px; margin-top: 40px; box-shadow: var(--shadow);">
+      <h3 style="margin: 0 0 15px 0; color: var(--bb-primary);">Métodos de Pago Disponibles</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+       <div><strong>💳 Tarjetas</strong><br><span style="color: var(--bb-text-light);">Visa, Mastercard, American Express</span>
+       </div>
+       <div><strong>🏦 Transferencias</strong><br><span style="color: var(--bb-text-light);">Todos los bancos peruanos</span>
+       </div>
+       <div><strong>📱 Pagos Móviles</strong><br><span style="color: var(--bb-text-light);">Yape, Plin</span>
+       </div>
+       <div><strong>🔒 Seguridad</strong><br><span style="color: var(--bb-text-light);">Encriptación SSL 256-bit</span>
+       </div>
+      </div>
+     </div>
+     <div id="widgets-section" style="margin-top: 40px;">
+      <h3 style="margin-bottom: 20px; color: var(--bb-primary);">Widgets Premium</h3>
+      <p style="color: var(--bb-text-light); margin-bottom: 25px;">Con el plan Premium, obtén widgets personalizables para tu escritorio</p>
+      <div class="widgets-grid">
+       <div class="widget-preview">
+        <div class="widget-title">
+         📚 Resumen Académico
+        </div>
+        <div class="widget-content">
+         <div class="widget-stat">
+          <div class="widget-number">
+           3
+          </div>
+          <div class="widget-label">
+           Tareas pendientes
+          </div>
+         </div>
+         <div class="widget-stat">
+          <div class="widget-number">
+           17
+          </div>
+          <div class="widget-label">
+           Promedio general
+          </div>
+         </div>
+         <div class="widget-stat">
+          <div class="widget-number">
+           2
+          </div>
+          <div class="widget-label">
+           Días al examen
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="widget-preview">
+        <div class="widget-title">
+         ⏰ Próxima Clase
+        </div>
+        <div style="text-align: center;">
+         <div style="font-size: 1.3rem; margin-bottom: 8px;">
+          CONTABILIDAD
+         </div>
+         <div style="font-size: 2rem; font-weight: 700;">
+          14:00 PM
+         </div>
+         <div style="font-size: 1rem; opacity: 0.8;">
+          Aula 205 - En 2 horas
+         </div>
+        </div>
+       </div>
+       <div class="widget-preview">
+        <div class="widget-title">
+         💪 Motivación Diaria
+        </div>
+        <div style="text-align: center; font-style: italic; font-size: 1.1rem;">
+         "¡Vas genial! Ya completaste el 70% de tus tareas esta semana. ¡Sigue así! 🌟"
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Payment Page -->
+    <div id="payment" class="page">
+     <div style="max-width: 800px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 30px;">
+       <h2 style="color: var(--bb-primary); margin-bottom: 10px;">💳 Finalizar Compra</h2>
+       <p style="color: var(--bb-text-light); font-size: 1.1rem;">Plan Premium - S/. 9.90/mes</p>
+      </div><!-- Resumen del pedido -->
+      <div style="background: var(--bb-white); border-radius: 12px; padding: 25px; margin-bottom: 30px; box-shadow: var(--shadow);">
+       <h3 style="margin: 0 0 20px 0; color: var(--bb-primary);">📋 Resumen del Pedido</h3>
+       <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--bb-border);"><span>Plan Premium (1 mes)</span> <span style="font-weight: 600;">S/. 9.90</span>
+       </div>
+       <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--bb-border);"><span>Descuento estudiante</span> <span style="color: var(--bb-success); font-weight: 600;">-S/. 2.00</span>
+       </div>
+       <div style="display: flex; justify-content: space-between; padding: 15px 0; font-size: 1.2rem; font-weight: 700; color: var(--bb-accent);"><span>Total</span> <span>S/. 7.90</span>
+       </div>
+      </div><!-- Métodos de pago -->
+      <div style="background: var(--bb-white); border-radius: 12px; padding: 25px; box-shadow: var(--shadow);">
+       <h3 style="margin: 0 0 25px 0; color: var(--bb-primary);">💳 Selecciona tu método de pago</h3>
+       <div style="display: grid; gap: 15px;"><!-- Tarjetas -->
+        <div class="payment-method" onclick="selectPaymentMethod('card')" style="border: 2px solid var(--bb-border); border-radius: 8px; padding: 20px; cursor: pointer; transition: all 0.2s ease;">
+         <div style="display: flex; align-items: center; gap: 15px;">
+          <div style="font-size: 2rem;">
+           💳
+          </div>
+          <div>
+           <div style="font-weight: 600; margin-bottom: 5px;">
+            Tarjeta de Crédito/Débito
+           </div>
+           <div style="color: var(--bb-text-light); font-size: 0.9rem;">
+            Visa, Mastercard, American Express
+           </div>
+          </div>
+         </div>
+        </div><!-- Transferencia -->
+        <div class="payment-method" onclick="selectPaymentMethod('transfer')" style="border: 2px solid var(--bb-border); border-radius: 8px; padding: 20px; cursor: pointer; transition: all 0.2s ease;">
+         <div style="display: flex; align-items: center; gap: 15px;">
+          <div style="font-size: 2rem;">
+           🏦
+          </div>
+          <div>
+           <div style="font-weight: 600; margin-bottom: 5px;">
+            Transferencia Bancaria
+           </div>
+           <div style="color: var(--bb-text-light); font-size: 0.9rem;">
+            Todos los bancos peruanos
+           </div>
+          </div>
+         </div>
+        </div><!-- Yape/Plin -->
+        <div class="payment-method" onclick="selectPaymentMethod('mobile')" style="border: 2px solid var(--bb-border); border-radius: 8px; padding: 20px; cursor: pointer; transition: all 0.2s ease;">
+         <div style="display: flex; align-items: center; gap: 15px;">
+          <div style="font-size: 2rem;">
+           📱
+          </div>
+          <div>
+           <div style="font-weight: 600; margin-bottom: 5px;">
+            Yape / Plin
+           </div>
+           <div style="color: var(--bb-text-light); font-size: 0.9rem;">
+            Pago móvil instantáneo
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Formularios de pago -->
+       <div id="payment-forms" style="margin-top: 30px;"><!-- Formulario de tarjeta -->
+        <div id="card-form" class="payment-form" style="display: none;">
+         <h4 style="margin: 0 0 20px 0; color: var(--bb-primary);">💳 Datos de la Tarjeta</h4>
+         <form onsubmit="processPayment(event, 'card')">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+           <div><label style="display: block; margin-bottom: 5px; font-weight: 600;">Número de Tarjeta</label> <input type="text" placeholder="1234 5678 9012 3456" style="width: 100%; padding: 12px; border: 2px solid var(--bb-border); border-radius: 6px; box-sizing: border-box;" required>
+           </div>
+           <div><label style="display: block; margin-bottom: 5px; font-weight: 600;">Nombre del Titular</label> <input type="text" placeholder="Christopher Gabriel Montes" style="width: 100%; padding: 12px; border: 2px solid var(--bb-border); border-radius: 6px; box-sizing: border-box;" required>
+           </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+           <div><label style="display: block; margin-bottom: 5px; font-weight: 600;">Fecha de Vencimiento</label> <input type="text" placeholder="MM/AA" style="width: 100%; padding: 12px; border: 2px solid var(--bb-border); border-radius: 6px; box-sizing: border-box;" required>
+           </div>
+           <div><label style="display: block; margin-bottom: 5px; font-weight: 600;">CVV</label> <input type="text" placeholder="123" style="width: 100%; padding: 12px; border: 2px solid var(--bb-border); border-radius: 6px; box-sizing: border-box;" required>
+           </div>
+          </div><button type="submit" style="width: 100%; padding: 15px; background: var(--bb-success); color: white; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer;"> 🔒 Pagar S/. 7.90 </button>
+         </form>
+        </div><!-- Formulario de transferencia -->
+        <div id="transfer-form" class="payment-form" style="display: none;">
+         <h4 style="margin: 0 0 20px 0; color: var(--bb-primary);">🏦 Transferencia Bancaria</h4>
+         <form onsubmit="processPayment(event, 'transfer')">
+          <div style="background: var(--bb-light); padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+           <h5 style="margin: 0 0 15px 0;">Datos para la transferencia:</h5>
+           <div style="display: grid; gap: 10px; font-family: monospace;">
+            <div>
+             <strong>Banco:</strong> BCP
+            </div>
+            <div>
+             <strong>Cuenta:</strong> 194-2345678-0-12
+            </div>
+            <div>
+             <strong>CCI:</strong> 002-194-002345678012-34
+            </div>
+            <div>
+             <strong>Titular:</strong> ZENEST PERU SAC
+            </div>
+            <div>
+             <strong>Monto:</strong> S/. 7.90
+            </div>
+           </div>
+          </div>
+          <div style="margin-bottom: 15px;"><label style="display: block; margin-bottom: 5px; font-weight: 600;">Número de Operación</label> <input type="text" placeholder="Ingresa el número de operación" style="width: 100%; padding: 12px; border: 2px solid var(--bb-border); border-radius: 6px; box-sizing: border-box;" required>
+          </div>
+          <div style="margin-bottom: 20px;"><label style="display: block; margin-bottom: 5px; font-weight: 600;">Banco de Origen</label> <select style="width: 100%; padding: 12px; border: 2px solid var(--bb-border); border-radius: 6px; box-sizing: border-box;" required> <option value="">Selecciona tu banco</option> <option value="bcp">BCP</option> <option value="bbva">BBVA</option> <option value="interbank">Interbank</option> <option value="scotiabank">Scotiabank</option> <option value="banbif">BanBif</option> </select>
+          </div><button type="submit" style="width: 100%; padding: 15px; background: var(--bb-success); color: white; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer;"> ✅ Confirmar Transferencia </button>
+         </form>
+        </div><!-- Formulario móvil -->
+        <div id="mobile-form" class="payment-form" style="display: none;">
+         <h4 style="margin: 0 0 20px 0; color: var(--bb-primary);">📱 Pago Móvil</h4><!-- Opciones de pago móvil -->
+         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;"><button type="button" onclick="showMobileOption('phone')" class="mobile-option active" style="padding: 15px; border: 2px solid var(--bb-accent); background: var(--bb-accent); color: white; border-radius: 8px; font-weight: 600; cursor: pointer;"> 📞 Con Teléfono </button> <button type="button" onclick="showMobileOption('qr')" class="mobile-option" style="padding: 15px; border: 2px solid var(--bb-border); background: white; color: var(--bb-text); border-radius: 8px; font-weight: 600; cursor: pointer;"> 📱 Escanear QR </button>
+         </div><!-- Pago con teléfono -->
+         <div id="phone-payment" class="mobile-payment-option">
+          <form onsubmit="processPayment(event, 'mobile-phone')">
+           <div style="margin-bottom: 15px;"><label style="display: block; margin-bottom: 5px; font-weight: 600;">Aplicación</label> <select style="width: 100%; padding: 12px; border: 2px solid var(--bb-border); border-radius: 6px; box-sizing: border-box;" required> <option value="">Selecciona la app</option> <option value="yape">Yape</option> <option value="plin">Plin</option> </select>
+           </div>
+           <div style="margin-bottom: 15px;"><label style="display: block; margin-bottom: 5px; font-weight: 600;">Número de Teléfono</label> <input type="tel" placeholder="987 654 321" style="width: 100%; padding: 12px; border: 2px solid var(--bb-border); border-radius: 6px; box-sizing: border-box;" required>
+           </div>
+           <div style="margin-bottom: 20px;"><label style="display: block; margin-bottom: 5px; font-weight: 600;">Código de Aprobación</label> <input type="text" placeholder="Código de 6 dígitos" style="width: 100%; padding: 12px; border: 2px solid var(--bb-border); border-radius: 6px; box-sizing: border-box;" required>
+           </div><button type="submit" style="width: 100%; padding: 15px; background: var(--bb-success); color: white; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer;"> 📱 Pagar S/. 7.90 </button>
+          </form>
+         </div><!-- Pago con QR -->
+         <div id="qr-payment" class="mobile-payment-option" style="display: none;">
+          <div style="text-align: center;">
+           <div style="background: white; padding: 20px; border-radius: 12px; display: inline-block; box-shadow: var(--shadow); margin-bottom: 20px;">
+            <div style="width: 200px; height: 200px; background: linear-gradient(45deg, #000 25%, transparent 25%), linear-gradient(-45deg, #000 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #000 75%), linear-gradient(-45deg, transparent 75%, #000 75%); background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0px; border: 2px solid var(--bb-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--bb-text); font-weight: 600;">
+             QR ZENEST<br>
+             S/. 7.90
+            </div>
+           </div>
+           <div style="margin-bottom: 20px;">
+            <h5 style="margin: 0 0 10px 0;">📱 Instrucciones:</h5>
+            <ol style="text-align: left; color: var(--bb-text-light); max-width: 300px; margin: 0 auto;">
+             <li>Abre tu app Yape o Plin</li>
+             <li>Selecciona "Escanear QR"</li>
+             <li>Apunta la cámara al código QR</li>
+             <li>Confirma el pago de S/. 7.90</li>
+            </ol>
+           </div><button type="button" onclick="processPayment(event, 'mobile-qr')" style="width: 100%; padding: 15px; background: var(--bb-success); color: white; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer;"> ✅ Ya Pagué con QR </button>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div style="text-align: center; margin-top: 30px;"><button onclick="showPage('plans')" style="background: var(--bb-text-light); color: white; padding: 12px 25px; border: none; border-radius: 6px; cursor: pointer;"> ← Volver a Planes </button>
+       </div>
+      </div>
+     </div>
+    </div><!-- Success Page -->
+    <div id="payment-success" class="page">
+     <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+      <div style="background: var(--bb-white); border-radius: 12px; padding: 50px 30px; box-shadow: var(--shadow);">
+       <div style="font-size: 5rem; margin-bottom: 30px;">
+        🎉
+       </div>
+       <h2 style="color: var(--bb-success); margin: 0 0 20px 0; font-size: 2.2rem;">¡Pago Exitoso!</h2>
+       <p style="color: var(--bb-text-light); font-size: 1.2rem; margin-bottom: 30px;">¡Felicidades! Ahora tienes acceso completo a ZENEST Premium</p>
+       <div style="background: var(--bb-light); border-radius: 12px; padding: 25px; margin-bottom: 30px;">
+        <h3 style="margin: 0 0 20px 0; color: var(--bb-primary);">✨ Funciones Desbloqueadas</h3>
+        <div style="display: grid; gap: 15px; text-align: left;">
+         <div style="display: flex; align-items: center; gap: 10px;"><span style="color: var(--bb-success); font-size: 1.2rem;">✅</span> <span>Organización de vida personal</span>
+         </div>
+         <div style="display: flex; align-items: center; gap: 10px;"><span style="color: var(--bb-success); font-size: 1.2rem;">✅</span> <span>Tareas y eventos personales</span>
+         </div>
+         <div style="display: flex; align-items: center; gap: 10px;"><span style="color: var(--bb-success); font-size: 1.2rem;">✅</span> <span>Widgets para escritorio</span>
+         </div>
+         <div style="display: flex; align-items: center; gap: 10px;"><span style="color: var(--bb-success); font-size: 1.2rem;">✅</span> <span>Mensajes motivacionales avanzados</span>
+         </div>
+         <div style="display: flex; align-items: center; gap: 10px;"><span style="color: var(--bb-success); font-size: 1.2rem;">✅</span> <span>Soporte prioritario</span>
+         </div>
+        </div>
+       </div>
+       <div style="background: var(--bb-accent); color: white; border-radius: 8px; padding: 20px; margin-bottom: 30px;">
+        <h4 style="margin: 0 0 10px 0;">📧 Confirmación enviada</h4>
+        <p style="margin: 0; opacity: 0.9;">Hemos enviado los detalles de tu suscripción a N00263866@upn.pe</p>
+       </div><button onclick="showPage('dashboard')" style="background: var(--bb-accent); color: white; padding: 18px 40px; border: none; border-radius: 8px; font-size: 1.2rem; font-weight: 600; cursor: pointer; margin-bottom: 15px;"> 🏠 Ir al Dashboard </button>
+       <div><button onclick="showPage('plans')" style="background: transparent; color: var(--bb-text-light); padding: 12px 25px; border: 1px solid var(--bb-border); border-radius: 6px; cursor: pointer;"> Ver Detalles del Plan </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <script>
+        // Datos simulados
+        const mockData = {
+            scheduleItems: [
+                {
+                    id: 1,
+                    time: '09:00 AM',
+                    title: 'Clase de Desarrollo de Productos',
+                    course: 'DES.Y LANZ.DE NUEVOS PRODUCTOS',
+                    type: 'class',
+                    status: 'upcoming',
+                    courseColor: '#3182ce'
+                },
+                {
+                    id: 2,
+                    time: '11:30 AM',
+                    title: 'Clase de fijación de precios según costos',
+                    course: 'COSTOS Y PRESUPUESTO',
+                    type: 'class',
+                    status: 'upcoming',
+                    courseColor: '#d69e2e'
+                },
+                {
+                    id: 3,
+                    time: '02:00 PM',
+                    title: 'Clase de Contabilidad',
+                    course: 'CONTABILIDAD',
+                    type: 'class',
+                    status: 'upcoming',
+                    courseColor: '#e53e3e'
+                },
+                {
+                    id: 4,
+                    time: '04:15 PM',
+                    title: 'Tutoría - Gestión de Precios',
+                    course: 'GESTION DE PRECIOS',
+                    type: 'tutoring',
+                    status: 'upcoming',
+                    courseColor: '#38a169'
+                }
+            ],
+            tasks: [
+                {
+                    id: 1,
+                    title: 'Entrega T3 - Desarrollo de Producto Innovador (30%)',
+                    course: 'DES.Y LANZ.DE NUEVOS PRODUCTOS',
+                    dueDate: '2024-12-15',
+                    priority: 'high',
+                    type: 'assignment',
+                    completed: false,
+                    courseColor: '#3182ce'
+                },
+                {
+                    id: 2,
+                    title: 'Entrega T3 - Análisis de Costos ABC (30%)',
+                    course: 'COSTOS Y PRESUPUESTO',
+                    dueDate: '2024-12-12',
+                    priority: 'high',
+                    type: 'assignment',
+                    completed: false,
+                    courseColor: '#d69e2e'
+                },
+                {
+                    id: 3,
+                    title: 'Entrega T3 - Estados Financieros Avanzados (30%)',
+                    course: 'CONTABILIDAD',
+                    dueDate: '2024-12-14',
+                    priority: 'high',
+                    type: 'assignment',
+                    completed: false,
+                    courseColor: '#e53e3e'
+                },
+                {
+                    id: 4,
+                    title: 'Entrega T3 - Estrategias de Pricing (30%)',
+                    course: 'GESTION DE PRECIOS',
+                    dueDate: '2024-12-16',
+                    priority: 'high',
+                    type: 'assignment',
+                    completed: false,
+                    courseColor: '#38a169'
+                }
+            ],
+            notifications: [
+                {
+                    id: 1,
+                    type: 'motivational',
+                    title: '¡Excelente progreso!',
+                    text: 'Has completado el 75% de tus tareas esta semana. ¡Sigue así! 🌟',
+                    time: '2 min'
+                },
+                {
+                    id: 2,
+                    type: 'reminder',
+                    title: 'Recordatorio de Examen',
+                    text: 'Tu examen de Contabilidad es mañana a las 2:00 PM. ¡Última revisión!',
+                    time: '1 hora'
+                },
+                {
+                    id: 3,
+                    type: 'achievement',
+                    title: '🏆 ¡Logro desbloqueado!',
+                    text: 'Completaste todas las tareas de la semana antes del viernes',
+                    time: '3 horas'
+                },
+                {
+                    id: 4,
+                    type: 'motivational',
+                    title: 'Momento de descanso',
+                    text: 'Has estado estudiando por 2 horas. Toma un descanso de 15 minutos ☕',
+                    time: '5 horas'
+                }
+            ],
+            courses: [
+                {
+                    name: 'DES.Y LANZ.DE NUEVOS PRODUCTOS',
+                    currentWeek: 12,
+                    evaluations: {
+                        T1: { grade: 17, weight: 10, completed: true, week: 4 },
+                        T2: { grade: 18, weight: 20, completed: true, week: 8 },
+                        T3: { grade: null, weight: 30, completed: false, week: 12 },
+                        Final: { grade: null, weight: 40, completed: false, week: 16 }
+                    }
+                },
+                {
+                    name: 'COSTOS Y PRESUPUESTO',
+                    currentWeek: 12,
+                    evaluations: {
+                        T1: { grade: 16, weight: 10, completed: true, week: 4 },
+                        T2: { grade: 17, weight: 20, completed: true, week: 8 },
+                        T3: { grade: null, weight: 30, completed: false, week: 12 },
+                        Final: { grade: null, weight: 40, completed: false, week: 16 }
+                    }
+                },
+                {
+                    name: 'CONTABILIDAD',
+                    currentWeek: 12,
+                    evaluations: {
+                        T1: { grade: 18, weight: 10, completed: true, week: 4 },
+                        T2: { grade: 17, weight: 20, completed: true, week: 8 },
+                        T3: { grade: null, weight: 30, completed: false, week: 12 },
+                        Final: { grade: null, weight: 40, completed: false, week: 16 }
+                    }
+                },
+                {
+                    name: 'GESTION DE PRECIOS',
+                    currentWeek: 12,
+                    evaluations: {
+                        T1: { grade: 16, weight: 10, completed: true, week: 4 },
+                        T2: { grade: 18, weight: 20, completed: true, week: 8 },
+                        T3: { grade: null, weight: 30, completed: false, week: 12 },
+                        Final: { grade: null, weight: 40, completed: false, week: 16 }
+                    }
+                }
+            ],
+            evaluations: [
+                // T1 - Desarrollo de Productos
+                {
+                    id: 1,
+                    title: 'T1 - Investigación de Mercado (10%)',
+                    course: 'DES.Y LANZ.DE NUEVOS PRODUCTOS',
+                    courseKey: 'desarrollo',
+                    date: '2024-09-23',
+                    grade: 17,
+                    professor: {
+                        name: 'Mg. Ibarra Cotrina',
+                        avatar: 'IC'
+                    },
+                    criteria: [
+                        { name: 'Metodología de investigación', score: 17 },
+                        { name: 'Análisis de datos', score: 18 },
+                        { name: 'Conclusiones', score: 16 },
+                        { name: 'Presentación', score: 17 }
+                    ],
+                    comment: 'ZENEST AI recomienda: Buen trabajo en la investigación inicial. Tu metodología es sólida y el análisis de datos muestra comprensión del mercado objetivo.',
+                    feedback: 'Recomendación IA: Para la T2, considera ampliar el tamaño de muestra para obtener datos más representativos.'
+                },
+                // T2 - Desarrollo de Productos
+                {
+                    id: 2,
+                    title: 'T2 - Prototipo y Validación (20%)',
+                    course: 'DES.Y LANZ.DE NUEVOS PRODUCTOS',
+                    courseKey: 'desarrollo',
+                    date: '2024-10-21',
+                    grade: 18,
+                    professor: {
+                        name: 'Mg. Ibarra Cotrina',
+                        avatar: 'IC'
+                    },
+                    criteria: [
+                        { name: 'Diseño del prototipo', score: 18 },
+                        { name: 'Proceso de validación', score: 19 },
+                        { name: 'Feedback incorporado', score: 17 },
+                        { name: 'Viabilidad técnica', score: 18 }
+                    ],
+                    comment: 'ZENEST AI recomienda: Excelente evolución del proyecto. El prototipo muestra innovación y el proceso de validación fue muy completo.',
+                    feedback: 'Recomendación IA: Para la T3, enfócate en el plan de lanzamiento y estrategias de marketing específicas.'
+                },
+                // T1 - Contabilidad
+                {
+                    id: 3,
+                    title: 'T1 - Principios Contables (10%)',
+                    course: 'CONTABILIDAD',
+                    courseKey: 'contabilidad',
+                    date: '2024-09-25',
+                    grade: 18,
+                    professor: {
+                        name: 'Dr. Arturo Domínguez',
+                        avatar: 'AD'
+                    },
+                    criteria: [
+                        { name: 'Conceptos fundamentales', score: 18 },
+                        { name: 'Aplicación práctica', score: 18 },
+                        { name: 'Ejercicios resueltos', score: 17 },
+                        { name: 'Presentación', score: 19 }
+                    ],
+                    comment: 'ZENEST AI recomienda: Dominio sólido de los principios contables básicos. Tus ejercicios muestran comprensión clara de los conceptos.',
+                    feedback: 'Recomendación IA: Continúa practicando con casos más complejos para prepararte para estados financieros avanzados.'
+                },
+                // T2 - Contabilidad
+                {
+                    id: 4,
+                    title: 'T2 - Estados Financieros Básicos (20%)',
+                    course: 'CONTABILIDAD',
+                    courseKey: 'contabilidad',
+                    date: '2024-10-23',
+                    grade: 17,
+                    professor: {
+                        name: 'Dr. Arturo Domínguez',
+                        avatar: 'AD'
+                    },
+                    criteria: [
+                        { name: 'Balance General', score: 18 },
+                        { name: 'Estado de Resultados', score: 17 },
+                        { name: 'Flujo de Efectivo', score: 16 },
+                        { name: 'Análisis de ratios', score: 17 }
+                    ],
+                    comment: 'ZENEST AI recomienda: Buen manejo de los estados financieros básicos. Los cálculos son precisos y el análisis es coherente.',
+                    feedback: 'Recomendación IA: Para la T3, practica más con el flujo de efectivo indirecto y análisis de tendencias.'
+                },
+                // T1 - Costos y Presupuesto
+                {
+                    id: 5,
+                    title: 'T1 - Fundamentos de Costos (10%)',
+                    course: 'COSTOS Y PRESUPUESTO',
+                    courseKey: 'costos',
+                    date: '2024-09-27',
+                    grade: 16,
+                    professor: {
+                        name: 'Lic. Sandy Solís',
+                        avatar: 'SS'
+                    },
+                    criteria: [
+                        { name: 'Clasificación de costos', score: 17 },
+                        { name: 'Cálculos básicos', score: 16 },
+                        { name: 'Casos prácticos', score: 15 },
+                        { name: 'Interpretación', score: 16 }
+                    ],
+                    comment: 'ZENEST AI recomienda: Comprensión básica de los conceptos de costos. Necesitas reforzar la aplicación práctica en casos reales.',
+                    feedback: 'Recomendación IA: Dedica más tiempo a practicar ejercicios de costeo directo e indirecto antes de la T2.'
+                },
+                // T1 - Gestión de Precios
+                {
+                    id: 6,
+                    title: 'T1 - Teorías de Pricing (10%)',
+                    course: 'GESTION DE PRECIOS',
+                    courseKey: 'precios',
+                    date: '2024-09-29',
+                    grade: 16,
+                    professor: {
+                        name: 'Mg. Ibarra Cotrina',
+                        avatar: 'IC'
+                    },
+                    criteria: [
+                        { name: 'Marco teórico', score: 17 },
+                        { name: 'Estrategias de pricing', score: 16 },
+                        { name: 'Casos de estudio', score: 15 },
+                        { name: 'Análisis crítico', score: 16 }
+                    ],
+                    comment: 'ZENEST AI recomienda: Buen entendimiento de las teorías básicas de pricing. Necesitas profundizar en la aplicación estratégica.',
+                    feedback: 'Recomendación IA: Para la T2, enfócate en casos reales de empresas peruanas y sus estrategias de precios.'
+                },
+                // T2 - Gestión de Precios
+                {
+                    id: 7,
+                    title: 'T2 - Estrategias de Pricing Avanzadas (20%)',
+                    course: 'GESTION DE PRECIOS',
+                    courseKey: 'precios',
+                    date: '2024-10-25',
+                    grade: 18,
+                    professor: {
+                        name: 'Mg. Ibarra Cotrina',
+                        avatar: 'IC'
+                    },
+                    criteria: [
+                        { name: 'Análisis competitivo', score: 18 },
+                        { name: 'Estrategias implementadas', score: 18 },
+                        { name: 'Justificación económica', score: 17 },
+                        { name: 'Presentación ejecutiva', score: 19 }
+                    ],
+                    comment: 'ZENEST AI recomienda: Excelente mejora respecto a la T1. Tu análisis competitivo es profundo y las estrategias están bien fundamentadas.',
+                    feedback: 'Recomendación IA: Para la T3, integra herramientas digitales de pricing y análisis de elasticidad de demanda.'
+                },
+                // T2 - Costos y Presupuesto
+                {
+                    id: 8,
+                    title: 'T2 - Costeo ABC y Presupuesto Maestro (20%)',
+                    course: 'COSTOS Y PRESUPUESTO',
+                    courseKey: 'costos',
+                    date: '2025-10-27',
+                    grade: 17,
+                    professor: {
+                        name: 'Lic. Sandy Solís',
+                        avatar: 'SS'
+                    },
+                    criteria: [
+                        { name: 'Implementación ABC', score: 17 },
+                        { name: 'Presupuesto operativo', score: 18 },
+                        { name: 'Análisis de variaciones', score: 16 },
+                        { name: 'Interpretación de resultados', score: 17 }
+                    ],
+                    comment: 'ZENEST AI recomienda: Muy buena mejora en la comprensión de costos. El sistema ABC está bien aplicado y el presupuesto maestro es coherente.',
+                    feedback: 'Recomendación IA: Para la T3, profundiza en el análisis de punto de equilibrio y costeo por órdenes específicas.'
+                }
+            ]
+        };
+
+        // Navegación entre páginas
+        function showPage(pageId) {
+            // Ocultar todas las páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Mostrar la página seleccionada
+            document.getElementById(pageId).classList.add('active');
+            
+            // Actualizar navegación
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Encontrar y activar el enlace correspondiente
+            const targetLink = Array.from(document.querySelectorAll('.nav-link')).find(link => 
+                link.onclick && link.onclick.toString().includes(pageId)
+            );
+            if (targetLink) {
+                targetLink.classList.add('active');
+            }
+            
+            // Cargar contenido específico de la página
+            if (pageId === 'dashboard') {
+                renderDashboard();
+            } else if (pageId === 'notifications') {
+                renderNotifications();
+            } else if (pageId === 'tasks') {
+                renderTasks();
+            } else if (pageId === 'progress') {
+                renderProgress();
+            } else if (pageId === 'evaluations') {
+                renderEvaluations();
+            }
+        }
+
+        // Renderizar Dashboard
+        function renderDashboard() {
+            // Horario
+            const scheduleContainer = document.getElementById('schedule-content');
+            const scheduleItems = mockData.scheduleItems.slice(0, 3);
+            
+            scheduleContainer.innerHTML = scheduleItems.map(item => `
+                <div class="schedule-item ${item.type}">
+                    <div class="item-time">${item.time}</div>
+                    <div class="item-title">${item.title}</div>
+                    <span class="item-course" style="background: ${item.courseColor}">${item.course}</span>
+                </div>
+            `).join('');
+
+            // Tareas preview
+            const tasksContainer = document.getElementById('tasks-preview');
+            const pendingTasks = mockData.tasks.filter(task => !task.completed).slice(0, 3);
+            
+            tasksContainer.innerHTML = pendingTasks.map(task => `
+                <div class="task-item" onclick="toggleTask(${task.id})">
+                    <div class="task-checkbox ${task.completed ? 'checked' : ''}" 
+                         onclick="event.stopPropagation(); toggleTask(${task.id})">
+                        ${task.completed ? '✓' : ''}
+                    </div>
+                    <div class="task-content">
+                        <div class="task-title">${task.title}</div>
+                        <div class="task-meta">
+                            ${task.course} • ${new Date(task.dueDate).toLocaleDateString('es-ES')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Progreso preview
+            const progressContainer = document.getElementById('progress-preview');
+            const topCourses = mockData.courses.slice(0, 2);
+            
+            progressContainer.innerHTML = topCourses.map(course => {
+                // Calcular promedio actual
+                let currentGrade = 0;
+                let totalWeightCompleted = 0;
+                
+                Object.entries(course.evaluations).forEach(([key, eval]) => {
+                    if (eval.completed && eval.grade !== null) {
+                        currentGrade += (eval.grade * eval.weight / 100);
+                        totalWeightCompleted += eval.weight;
+                    }
+                });
+                
+                const currentAverage = totalWeightCompleted > 0 ? (currentGrade / totalWeightCompleted * 100) : 0;
+                const courseProgress = Math.min((course.currentWeek / 16) * 100, 100);
+                
+                return `
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <div class="course-name">${course.name}</div>
+                        <div class="course-grade">${Math.round(currentAverage * 20 / 100)}</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${courseProgress}%"></div>
+                    </div>
+                    <div style="font-size: 0.9rem; color: var(--bb-text-light); margin-top: 8px;">
+                        Semana ${course.currentWeek}/16 • ${totalWeightCompleted}% evaluado
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        // Renderizar Notificaciones
+        function renderNotifications() {
+            const container = document.getElementById('notifications-content');
+            const notifications = mockData.notifications;
+            
+            container.innerHTML = notifications.map(notification => `
+                <div class="notification-item" onclick="showNotificationAnimation(${notification.id})" style="cursor: pointer; transition: transform 0.2s ease;">
+                    <div class="notification-icon ${notification.type}">
+                        ${notification.type === 'motivational' ? '💪' : 
+                          notification.type === 'reminder' ? '⏰' : '🏆'}
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">${notification.title}</div>
+                        <div class="notification-text">${notification.text}</div>
+                        <div class="notification-time">Hace ${notification.time}</div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Agregar efecto hover
+            const notificationItems = container.querySelectorAll('.notification-item');
+            notificationItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                    this.style.boxShadow = 'var(--shadow-lg)';
+                });
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'var(--shadow)';
+                });
+            });
+        }
+        
+        function showNotificationAnimation(notificationId) {
+            const notification = mockData.notifications.find(n => n.id === notificationId);
+            if (!notification) return;
+            
+            // Crear overlay de felicitación
+            const overlay = document.createElement('div');
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(49, 130, 206, 0.9);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1000;
+                animation: fadeIn 0.3s ease;
+            `;
+            
+            let icon = '🎉';
+            let bgColor = 'rgba(49, 130, 206, 0.9)';
+            let title = '¡Genial!';
+            
+            if (notification.type === 'motivational') {
+                icon = '💪';
+                bgColor = 'rgba(56, 161, 105, 0.9)';
+                title = '¡Sigue así!';
+            } else if (notification.type === 'reminder') {
+                icon = '⏰';
+                bgColor = 'rgba(214, 158, 46, 0.9)';
+                title = '¡Recordatorio!';
+            } else if (notification.type === 'achievement') {
+                icon = '🏆';
+                bgColor = 'rgba(49, 130, 206, 0.9)';
+                title = '¡Logro desbloqueado!';
+            }
+            
+            overlay.style.background = bgColor;
+            
+            overlay.innerHTML = `
+                <div style="
+                    background: white;
+                    padding: 40px;
+                    border-radius: 20px;
+                    text-align: center;
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                    animation: bounceIn 0.5s ease;
+                    max-width: 500px;
+                    margin: 20px;
+                ">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">${icon}</div>
+                    <h2 style="color: var(--bb-primary); margin: 0 0 15px 0; font-size: 1.8rem;">${title}</h2>
+                    <h3 style="color: var(--bb-accent); margin: 0 0 15px 0; font-size: 1.3rem;">${notification.title}</h3>
+                    <p style="color: var(--bb-text-light); margin: 0; font-size: 1.1rem; line-height: 1.5;">${notification.text}</p>
+                </div>
+            `;
+            
+            // Agregar estilos de animación
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+                @keyframes bounceIn {
+                    0% { transform: scale(0.3); opacity: 0; }
+                    50% { transform: scale(1.05); }
+                    70% { transform: scale(0.9); }
+                    100% { transform: scale(1); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.body.appendChild(overlay);
+            
+            // Remover overlay después de 3 segundos
+            setTimeout(() => {
+                overlay.style.animation = 'fadeIn 0.3s ease reverse';
+                setTimeout(() => {
+                    document.body.removeChild(overlay);
+                    document.head.removeChild(style);
+                }, 300);
+            }, 2700);
+            
+            // Cerrar al hacer click
+            overlay.addEventListener('click', () => {
+                overlay.style.animation = 'fadeIn 0.3s ease reverse';
+                setTimeout(() => {
+                    if (document.body.contains(overlay)) {
+                        document.body.removeChild(overlay);
+                        document.head.removeChild(style);
+                    }
+                }, 300);
+            });
+        }
+
+        // Renderizar Tareas
+        function renderTasks(filter = 'all') {
+            const container = document.getElementById('tasks-content');
+            let filteredTasks = mockData.tasks;
+            
+            if (filter !== 'all') {
+                filteredTasks = mockData.tasks.filter(task => {
+                    switch(filter) {
+                        case 'high': return task.priority === 'high';
+                        case 'assignments': return task.type === 'assignment';
+                        case 'exams': return task.type === 'exam';
+                        case 'practice': return task.type === 'practice';
+                        default: return true;
+                    }
+                });
+            }
+            
+            container.innerHTML = `
+                <div style="background: var(--bb-white); border-radius: 12px; padding: 25px; box-shadow: var(--shadow);">
+                    ${filteredTasks.map(task => `
+                        <div class="task-item ${task.completed ? 'completed' : ''}" 
+                             onclick="toggleTaskDetails(${task.id})">
+                            <div class="task-checkbox ${task.completed ? 'checked' : ''}" 
+                                 onclick="event.stopPropagation(); toggleTask(${task.id})">
+                                ${task.completed ? '✓' : ''}
+                            </div>
+                            <div class="task-content">
+                                <div class="task-title">${task.title}</div>
+                                <div class="task-meta">
+                                    ${task.course} • Vence: ${new Date(task.dueDate).toLocaleDateString('es-ES')} • 
+                                    Prioridad: ${task.priority === 'high' ? '🔴 Alta' : 
+                                               task.priority === 'medium' ? '🟡 Media' : '🟢 Baja'} • 
+                                    ${task.type === 'exam' ? '🔴 Examen' : 
+                                      task.type === 'assignment' ? '🟡 Tarea' : 
+                                      task.type === 'practice' ? '🟢 Práctica' : '🔵 Clase'}
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Renderizar Progreso
+        function renderProgress() {
+            const container = document.getElementById('progress-content');
+            const courses = mockData.courses;
+            
+            container.innerHTML = courses.map(course => {
+                // Calcular promedio actual basado en evaluaciones completadas
+                let currentGrade = 0;
+                let totalWeightCompleted = 0;
+                
+                Object.entries(course.evaluations).forEach(([key, eval]) => {
+                    if (eval.completed && eval.grade !== null) {
+                        currentGrade += (eval.grade * eval.weight / 100);
+                        totalWeightCompleted += eval.weight;
+                    }
+                });
+                
+                // Calcular progreso del curso basado en semana actual
+                const courseProgress = Math.min((course.currentWeek / 16) * 100, 100);
+                
+                // Promedio actual (solo de evaluaciones completadas)
+                const currentAverage = totalWeightCompleted > 0 ? (currentGrade / totalWeightCompleted * 100) : 0;
+                
+                return `
+                <div style="background: var(--bb-white); border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: var(--shadow);">
+                    <div class="progress-header" style="margin-bottom: 15px;">
+                        <div>
+                            <div class="course-name" style="font-size: 1.2rem;">${course.name}</div>
+                            <div style="font-size: 0.9rem; color: var(--bb-text-light); margin-top: 2px;"><strong>Presencial</strong></div>
+                        </div>
+                        <div class="course-grade" style="font-size: 1.5rem;">${Math.round(currentAverage * 20 / 100)}</div>
+                    </div>
+                    <div class="progress-bar" style="height: 8px; margin-bottom: 15px;">
+                        <div class="progress-fill" style="width: ${courseProgress}%"></div>
+                    </div>
+                    <div style="font-size: 1rem; color: var(--bb-text-light); margin-bottom: 15px;">
+                        Semana ${course.currentWeek} de 16 • Progreso del curso: ${Math.round(courseProgress)}%
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 15px 0; font-size: 1.1rem;">📊 Sistema de Evaluación</h4>
+                        ${Object.entries(course.evaluations).map(([evalName, evalData]) => `
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--bb-border);">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span style="font-size: 1rem; font-weight: 500;">${evalName}</span>
+                                    <span style="font-size: 0.9rem; color: var(--bb-text-light);">(${evalData.weight}%)</span>
+                                    ${evalData.completed ? 
+                                        '<span style="background: var(--bb-success); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem;">✓ Completado</span>' : 
+                                        course.currentWeek >= evalData.week ? 
+                                            '<span style="background: var(--bb-warning); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem;">⏳ Disponible</span>' :
+                                            '<span style="background: var(--bb-text-light); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem;">📅 Semana ' + evalData.week + '</span>'
+                                    }
+                                </div>
+                                <div style="font-weight: 600; color: var(--bb-accent); font-size: 1.1rem;">
+                                    ${evalData.completed ? evalData.grade : '---'}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div style="margin-top: 20px; padding: 15px; background: var(--bb-light); border-radius: 8px;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 10px;">
+                            <div>
+                                <strong>Promedio Actual:</strong><br>
+                                <span style="color: var(--bb-accent); font-size: 1.2rem; font-weight: 600;">${Math.round(currentAverage * 20 / 100)}</span>
+                                <span style="font-size: 0.9rem; color: var(--bb-text-light);"> (${totalWeightCompleted}% evaluado)</span>
+                            </div>
+                            <div>
+                                <strong>Próxima Evaluación:</strong><br>
+                                <span style="color: var(--bb-warning); font-weight: 600;">
+                                    ${Object.entries(course.evaluations).find(([key, eval]) => !eval.completed && course.currentWeek >= eval.week)?.[0] || 
+                                      Object.entries(course.evaluations).find(([key, eval]) => !eval.completed)?.[0] || 'Ninguna'}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        // Renderizar Evaluaciones
+        function renderEvaluations(filter = 'all-courses') {
+            const container = document.getElementById('evaluations-content');
+            let filteredEvaluations = mockData.evaluations;
+            
+            if (filter !== 'all-courses') {
+                filteredEvaluations = mockData.evaluations.filter(evaluation => 
+                    evaluation.courseKey === filter
+                );
+            }
+            
+            // Ordenar por fecha (más reciente primero)
+            filteredEvaluations.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            container.innerHTML = filteredEvaluations.map(evaluation => `
+                <div class="evaluation-card">
+                    <div class="evaluation-header">
+                        <div class="evaluation-info">
+                            <h3>${evaluation.title}</h3>
+                            <div class="evaluation-course">${evaluation.course}</div>
+                            <div class="evaluation-date">Evaluado el ${new Date(evaluation.date).toLocaleDateString('es-ES', { 
+                                year: 'numeric', 
+                                month: 'long', 
+                                day: 'numeric' 
+                            })}</div>
+                        </div>
+                        <div class="evaluation-grade">
+                            <div class="grade-number">${evaluation.grade}</div>
+                            <div style="font-size: 1rem; color: var(--bb-text-light); margin-top: 5px;">sobre 20</div>
+                        </div>
+                    </div>
+                    
+                    <div class="evaluation-details">
+                        <div class="detail-section">
+                            <h4>📊 Criterios de Evaluación</h4>
+                            <ul class="criteria-list">
+                                ${evaluation.criteria.map(criterion => `
+                                    <li class="criteria-item">
+                                        <span>${criterion.name}</span>
+                                        <span class="criteria-score">${criterion.score}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4>📈 Estadísticas</h4>
+                            <div class="criteria-list">
+                                <div class="criteria-item">
+                                    <span>Promedio de criterios</span>
+                                    <span class="criteria-score">${Math.round(evaluation.criteria.reduce((sum, c) => sum + c.score, 0) / evaluation.criteria.length)}</span>
+                                </div>
+                                <div class="criteria-item">
+                                    <span>Mejor criterio</span>
+                                    <span class="criteria-score">${Math.max(...evaluation.criteria.map(c => c.score))}</span>
+                                </div>
+                                <div class="criteria-item">
+                                    <span>Área de mejora</span>
+                                    <span class="criteria-score">${Math.min(...evaluation.criteria.map(c => c.score))}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="professor-comment">
+                        <div class="comment-header">
+                            <div class="professor-avatar">${evaluation.professor.avatar}</div>
+                            <div>
+                                <div class="professor-name">${evaluation.professor.name}</div>
+                                <div style="font-size: 0.9rem; color: var(--bb-text-light);">Comentario del profesor</div>
+                            </div>
+                        </div>
+                        <div class="comment-text">
+                            "${evaluation.comment}"
+                        </div>
+                        ${evaluation.feedback ? `
+                            <div style="margin-top: 15px; padding: 15px; background: var(--bb-white); border-radius: 6px; border-left: 3px solid var(--bb-warning);">
+                                <strong style="color: var(--bb-warning);">💡 Retroalimentación:</strong><br>
+                                <span style="color: var(--bb-text);">${evaluation.feedback}</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+            
+            if (filteredEvaluations.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 60px 20px; background: var(--bb-white); border-radius: 12px; box-shadow: var(--shadow);">
+                        <div style="font-size: 3rem; margin-bottom: 20px;">📚</div>
+                        <h3 style="color: var(--bb-primary); margin-bottom: 10px;">No hay evaluaciones</h3>
+                        <p style="color: var(--bb-text-light);">No se encontraron evaluaciones para el filtro seleccionado.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Funciones de interacción
+        function toggleTask(taskId) {
+            const task = mockData.tasks.find(t => t.id === taskId);
+            if (task && !task.completed) {
+                task.completed = true;
+                
+                // Mostrar animación de completado
+                showCompletionAnimation(taskId);
+                
+                // Actualizar la vista después de la animación
+                setTimeout(() => {
+                    const currentPage = document.querySelector('.page.active').id;
+                    if (currentPage === 'tasks') {
+                        renderTasks(document.querySelector('.filter-btn.active').dataset.filter);
+                    } else if (currentPage === 'dashboard') {
+                        renderDashboard();
+                    }
+                }, 2000);
+            }
+        }
+        
+        function showCompletionAnimation(taskId) {
+            // Encontrar el elemento de la tarea
+            const taskElements = document.querySelectorAll('.task-item');
+            let taskElement = null;
+            
+            taskElements.forEach(element => {
+                if (element.onclick && element.onclick.toString().includes(taskId)) {
+                    taskElement = element;
+                }
+            });
+            
+            if (taskElement) {
+                // Crear overlay de felicitación
+                const overlay = document.createElement('div');
+                overlay.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(56, 161, 105, 0.9);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 1000;
+                    animation: fadeIn 0.3s ease;
+                `;
+                
+                overlay.innerHTML = `
+                    <div style="
+                        background: white;
+                        padding: 40px;
+                        border-radius: 20px;
+                        text-align: center;
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                        animation: bounceIn 0.5s ease;
+                    ">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">🎉</div>
+                        <h2 style="color: var(--bb-success); margin: 0 0 15px 0; font-size: 1.8rem;">¡Tarea Completada!</h2>
+                        <p style="color: var(--bb-text-light); margin: 0; font-size: 1.1rem;">¡Excelente trabajo! Sigue así 💪</p>
+                    </div>
+                `;
+                
+                // Agregar estilos de animación
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes fadeIn {
+                        from { opacity: 0; }
+                        to { opacity: 1; }
+                    }
+                    @keyframes bounceIn {
+                        0% { transform: scale(0.3); opacity: 0; }
+                        50% { transform: scale(1.05); }
+                        70% { transform: scale(0.9); }
+                        100% { transform: scale(1); opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                document.body.appendChild(overlay);
+                
+                // Remover overlay después de 2 segundos
+                setTimeout(() => {
+                    overlay.style.animation = 'fadeIn 0.3s ease reverse';
+                    setTimeout(() => {
+                        document.body.removeChild(overlay);
+                        document.head.removeChild(style);
+                    }, 300);
+                }, 1700);
+                
+                // Actualizar visualmente la tarea inmediatamente
+                const checkbox = taskElement.querySelector('.task-checkbox');
+                if (checkbox) {
+                    checkbox.classList.add('checked');
+                    checkbox.innerHTML = '✓';
+                    checkbox.style.background = 'var(--bb-success)';
+                    checkbox.style.borderColor = 'var(--bb-success)';
+                    checkbox.style.color = 'white';
+                }
+                taskElement.classList.add('completed');
+            }
+        }
+
+        function toggleTaskDetails(taskId) {
+            console.log('Mostrando detalles de tarea:', taskId);
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simulación de login
+            if (username && password) {
+                // Mostrar mensaje de éxito
+                const loginSection = document.querySelector('.login-section');
+                loginSection.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <div style="font-size: 3rem; margin-bottom: 20px;">✅</div>
+                        <h3 style="color: var(--bb-success); margin-bottom: 15px;">¡Conexión Exitosa!</h3>
+                        <p style="color: var(--bb-text-light); margin-bottom: 20px;">
+                            Tu cuenta de ZENEST está ahora sincronizada con Blackboard Learn
+                        </p>
+                        <div style="background: var(--bb-light); padding: 20px; border-radius: 8px; margin-top: 20px;">
+                            <strong>Usuario conectado:</strong> ${username}<br>
+                            <strong>Estado:</strong> <span style="color: var(--bb-success);">🟢 Sincronizado</span><br>
+                            <strong>Última sincronización:</strong> ${new Date().toLocaleString('es-ES')}
+                        </div>
+                    </div>
+                `;
+                
+                // Actualizar avatar con iniciales del usuario
+                const avatar = document.querySelector('.avatar');
+                const initials = username.split('.').map(part => part.charAt(0).toUpperCase()).join('');
+                avatar.textContent = initials;
+            }
+        }
+
+        // Funciones de pago
+        function showPaymentPage() {
+            showPage('payment');
+        }
+
+        function selectPaymentMethod(method) {
+            // Resetear todos los métodos
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.style.borderColor = 'var(--bb-border)';
+                el.style.background = 'white';
+            });
+            
+            // Ocultar todos los formularios
+            document.querySelectorAll('.payment-form').forEach(form => {
+                form.style.display = 'none';
+            });
+            
+            // Activar método seleccionado
+            event.target.closest('.payment-method').style.borderColor = 'var(--bb-accent)';
+            event.target.closest('.payment-method').style.background = 'var(--bb-light)';
+            
+            // Mostrar formulario correspondiente
+            document.getElementById(method + '-form').style.display = 'block';
+        }
+
+        function showMobileOption(option) {
+            // Resetear botones
+            document.querySelectorAll('.mobile-option').forEach(btn => {
+                btn.style.background = 'white';
+                btn.style.color = 'var(--bb-text)';
+                btn.style.borderColor = 'var(--bb-border)';
+                btn.classList.remove('active');
+            });
+            
+            // Activar botón seleccionado
+            event.target.style.background = 'var(--bb-accent)';
+            event.target.style.color = 'white';
+            event.target.style.borderColor = 'var(--bb-accent)';
+            event.target.classList.add('active');
+            
+            // Mostrar opción correspondiente
+            document.querySelectorAll('.mobile-payment-option').forEach(opt => {
+                opt.style.display = 'none';
+            });
+            document.getElementById(option + '-payment').style.display = 'block';
+        }
+
+        function processPayment(event, method) {
+            event.preventDefault();
+            
+            // Mostrar loading
+            const submitBtn = event.target.querySelector('button[type="submit"]') || event.target;
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '⏳ Procesando...';
+            submitBtn.disabled = true;
+            
+            // Simular procesamiento
+            setTimeout(() => {
+                // Mostrar animación de éxito
+                showPaymentSuccess(method);
+                
+                // Ir a página de éxito después de la animación
+                setTimeout(() => {
+                    showPage('payment-success');
+                }, 2000);
+            }, 2000);
+        }
+
+        function showPaymentSuccess(method) {
+            // Crear overlay de éxito
+            const overlay = document.createElement('div');
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(56, 161, 105, 0.95);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1000;
+                animation: fadeIn 0.3s ease;
+            `;
+            
+            let methodText = '';
+            let icon = '💳';
+            
+            switch(method) {
+                case 'card':
+                    methodText = 'Tarjeta de Crédito';
+                    icon = '💳';
+                    break;
+                case 'transfer':
+                    methodText = 'Transferencia Bancaria';
+                    icon = '🏦';
+                    break;
+                case 'mobile-phone':
+                    methodText = 'Pago Móvil';
+                    icon = '📱';
+                    break;
+                case 'mobile-qr':
+                    methodText = 'Código QR';
+                    icon = '📱';
+                    break;
+            }
+            
+            overlay.innerHTML = `
+                <div style="
+                    background: white;
+                    padding: 50px;
+                    border-radius: 20px;
+                    text-align: center;
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                    animation: bounceIn 0.5s ease;
+                    max-width: 500px;
+                    margin: 20px;
+                ">
+                    <div style="font-size: 5rem; margin-bottom: 30px;">✅</div>
+                    <h2 style="color: var(--bb-success); margin: 0 0 15px 0; font-size: 2rem;">¡Pago Procesado!</h2>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 20px;">
+                        <span style="font-size: 1.5rem;">${icon}</span>
+                        <span style="font-size: 1.2rem; color: var(--bb-text);">${methodText}</span>
+                    </div>
+                    <p style="color: var(--bb-text-light); margin: 0; font-size: 1.1rem;">
+                        Transacción exitosa por S/. 7.90
+                    </p>
+                </div>
+            `;
+            
+            document.body.appendChild(overlay);
+            
+            // Remover overlay después de 2 segundos
+            setTimeout(() => {
+                overlay.style.animation = 'fadeIn 0.3s ease reverse';
+                setTimeout(() => {
+                    if (document.body.contains(overlay)) {
+                        document.body.removeChild(overlay);
+                    }
+                }, 300);
+            }, 1700);
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar con dashboard
+            showPage('dashboard');
+            
+            // Filtros de tareas y evaluaciones
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('filter-btn')) {
+                    // Solo actualizar filtros en la misma página
+                    const currentPage = document.querySelector('.page.active').id;
+                    const filterContainer = e.target.closest('.filters');
+                    
+                    // Actualizar solo los filtros del contenedor actual
+                    filterContainer.querySelectorAll('.filter-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    e.target.classList.add('active');
+                    
+                    // Aplicar filtro según la página actual
+                    if (currentPage === 'tasks') {
+                        renderTasks(e.target.dataset.filter);
+                    } else if (currentPage === 'evaluations') {
+                        renderEvaluations(e.target.dataset.filter);
+                    }
+                }
+            });
+
+            // Prevenir navegación en enlaces
+            document.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A' && e.target.getAttribute('href') === '#') {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9987ec9242a06d65',t:'MTc2MjEzMTUxNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
